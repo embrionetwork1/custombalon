@@ -1,0 +1,148 @@
+<!-- NAVBAR PARTIAL (paste into every page) -->
+<nav class="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <!-- Logo -->
+      <a href="index.html" class="nav-logo">
+        <img src="assets/img/logo.png" alt="Custom Balloon Arrangement">
+      </a>
+
+      <!-- Desktop Nav -->
+      <ul class="nav-links">
+        <li><a href="index.html">Beranda</a></li>
+        <li>
+          <a href="produk.html">
+            Produk
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+          </a>
+          <ul class="dropdown-menu">
+            <li>
+              <a href="decor.html">
+                <span class="dd-icon">🎊</span>
+                <div><strong>Balloon Decor</strong><br><small>Dekorasi event & venue</small></div>
+              </a>
+            </li>
+            <li>
+              <a href="bouquet.html">
+                <span class="dd-icon">💐</span>
+                <div><strong>Balloon Bouquet</strong><br><small>Buket & hadiah cantik</small></div>
+              </a>
+            </li>
+            <li>
+              <a href="tepuk.html">
+                <span class="dd-icon">👏</span>
+                <div><strong>Balloon Tepuk</strong><br><small>Sablon logo & branding</small></div>
+              </a>
+            </li>
+            <li>
+              <a href="baloncustombesar.html">
+                <span class="dd-icon">🤖</span>
+                <div><strong>Balon Custom Besar</strong><br><small>Boneka joget & maskot</small></div>
+              </a>
+            </li>
+          </ul>
+        </li>
+        <li><a href="galeri.html">Galeri</a></li>
+        <li><a href="index.html#faq">FAQ</a></li>
+        <li><a href="index.html#kontak">Kontak</a></li>
+      </ul>
+
+      <!-- CTA -->
+      <div class="nav-cta">
+        <a href="produk.html" class="btn nav-order-btn">🎈 Order Sekarang</a>
+      </div>
+
+      <!-- Hamburger -->
+      <button class="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Nav -->
+<nav class="mobile-nav">
+  <ul class="mobile-nav-links">
+    <li><a href="index.html">🏠 Beranda</a></li>
+    <li><a href="produk.html">🛍️ Semua Produk</a></li>
+    <ul class="mobile-nav-sub">
+      <li><a href="decor.html">🎊 Balloon Decor</a></li>
+      <li><a href="bouquet.html">💐 Balloon Bouquet</a></li>
+      <li><a href="tepuk.html">👏 Balloon Tepuk</a></li>
+      <li><a href="baloncustombesar.html">🤖 Balon Custom Besar</a></li>
+    </ul>
+    <li><a href="galeri.html">🖼️ Galeri</a></li>
+    <li><a href="index.html#faq">❓ FAQ</a></li>
+    <li><a href="index.html#kontak">📍 Kontak</a></li>
+  </ul>
+  <div style="margin-top:24px">
+    <a href="produk.html" class="btn btn-primary" style="width:100%;justify-content:center">🎈 Order Sekarang</a>
+  </div>
+</nav>
+
+<!-- Floating Buttons -->
+<div class="float-trigger" title="Form Order Cepat">📋</div>
+
+<a href="https://wa.me/6289797977669" target="_blank" class="float-wa" title="Chat WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- Floating Order Form -->
+<div class="float-form-panel">
+  <div class="ffp-header">
+    <div>
+      <h4>📋 Form Order Cepat</h4>
+      <p>Isi & langsung kirim ke WhatsApp</p>
+    </div>
+    <button class="ffp-close">✕</button>
+  </div>
+  <form class="ffp-body" id="ffp-form">
+    <div class="ffp-field">
+      <label>Kode & Nama Produk</label>
+      <input type="text" name="kode" placeholder="Contoh: BD01 - Birthday Decor" required>
+    </div>
+    <div class="ffp-field">
+      <label>Variant / Warna</label>
+      <input type="text" name="variant" placeholder="Contoh: Pink + Gold">
+    </div>
+    <div class="ffp-field">
+      <label>Qty</label>
+      <input type="number" name="qty" id="ffp-qty" value="1" min="1">
+    </div>
+    <input type="hidden" name="price" id="ffp-price" value="0">
+    <div class="ffp-field">
+      <label>Nama Pemesan</label>
+      <input type="text" name="nama" placeholder="Nama lengkap Anda" required>
+    </div>
+    <div class="ffp-field">
+      <label>Jenis Acara</label>
+      <select name="acara">
+        <option value="">-- Pilih Acara --</option>
+        <option>Ulang Tahun Anak</option>
+        <option>Wedding / Engagement</option>
+        <option>Anniversary</option>
+        <option>Baby Shower</option>
+        <option>Acara Kantor</option>
+        <option>Wisuda</option>
+        <option>Konser / Event</option>
+        <option>Lainnya</option>
+      </select>
+    </div>
+    <div class="ffp-field">
+      <label>Tanggal Pengiriman</label>
+      <input type="date" name="tanggal">
+    </div>
+    <div class="ffp-field">
+      <label>Catatan Tambahan</label>
+      <textarea name="catatan" placeholder="Warna tema, pesan khusus, dll..."></textarea>
+    </div>
+    <div class="ffp-total">
+      <span>Estimasi Total:</span>
+      <strong id="ffp-total-val">Konsultasi</strong>
+    </div>
+    <button type="submit" class="ffp-submit">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/></svg>
+      Kirim via WhatsApp
+    </button>
+  </form>
+</div>

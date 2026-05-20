@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Produk – Custom Balloon Arrangement</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="assets/img/logo.png" type="image/png">
+  <style>
+    body { padding-top: 72px; }
+    .page-hero {
+      background: linear-gradient(135deg,#FFF0F8,#FFFFFF,#FFF8E6);
+      padding: 60px 0 48px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .page-hero::before {
+      content: '';
+      position: absolute;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(233,30,140,0.1), transparent 70%);
+      top: -100px; right: -100px;
+      pointer-events: none;
+    }
+    .page-hero h1 { font-family: var(--font-display); font-size: clamp(2rem,5vw,3rem); color: var(--dark); }
+    .page-hero h1 span { color: var(--pink); font-style: italic; }
+    .page-hero p { color: var(--gray); max-width: 520px; margin: 12px auto 0; }
+
+    /* Category cards large */
+    .produk-cats { padding: 80px 0; }
+    .produk-cats-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 28px; }
+
+    .pcat-card {
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid rgba(233,30,140,0.1);
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      text-decoration: none;
+      color: inherit;
+      background: var(--white);
+    }
+
+    .pcat-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+
+    .pcat-hero {
+      height: 240px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 7rem;
+      position: relative;
+    }
+
+    .pcat-body { padding: 28px 28px 24px; }
+
+    .pcat-meta { display: flex; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+    .pcat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--pink-pale);
+      color: var(--pink);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 100px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .pcat-name { font-family: var(--font-display); font-size: 1.5rem; color: var(--dark); margin-bottom: 8px; }
+    .pcat-desc { color: var(--gray); font-size: 0.875rem; line-height: 1.6; margin-bottom: 20px; }
+
+    .pcat-specs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 22px; }
+    .pcat-spec {
+      background: var(--gray-light);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 0.78rem;
+    }
+    .pcat-spec strong { display: block; color: var(--dark); font-size: 0.85rem; }
+    .pcat-spec span { color: var(--gray); }
+
+    .pcat-cta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 18px;
+      border-top: 1px solid rgba(233,30,140,0.08);
+    }
+
+    .pcat-price { font-family: var(--font-display); font-size: 1.1rem; color: var(--pink); font-weight: 700; }
+    .pcat-price small { font-family: var(--font-body); font-size: 0.75rem; color: var(--gray); font-weight: 400; }
+
+    .pcat-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--pink);
+      color: var(--white);
+      padding: 10px 20px;
+      border-radius: 100px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .pcat-card:hover .pcat-btn { background: var(--pink-deep); }
+
+    /* Subcategory list inside decor */
+    .pcat-subs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .pcat-sub-tag {
+      background: var(--white);
+      border: 1px solid rgba(233,30,140,0.15);
+      color: var(--dark);
+      font-size: 0.75rem;
+      padding: 4px 12px;
+      border-radius: 100px;
+    }
+
+    @media (max-width: 768px) {
+      .produk-cats-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo"><img src="assets/img/logo.png" alt="Custom Balloon Arrangement"></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Beranda</a></li>
+        <li>
+          <a href="produk.html" class="active">Produk <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14"><path d="M6 9l6 6 6-6"/></svg></a>
+          <ul class="dropdown-menu">
+            <li><a href="decor.html"><span class="dd-icon">🎊</span><div><strong>Balloon Decor</strong><br><small>Dekorasi event & venue</small></div></a></li>
+            <li><a href="bouquet.html"><span class="dd-icon">💐</span><div><strong>Balloon Bouquet</strong><br><small>Buket & hadiah cantik</small></div></a></li>
+            <li><a href="tepuk.html"><span class="dd-icon">👏</span><div><strong>Balloon Tepuk</strong><br><small>Sablon logo & branding</small></div></a></li>
+            <li><a href="baloncustombesar.html"><span class="dd-icon">🤖</span><div><strong>Balon Custom Besar</strong><br><small>Boneka joget & maskot</small></div></a></li>
+          </ul>
+        </li>
+        <li><a href="galeri.html">Galeri</a></li>
+        <li><a href="index.html#faq">FAQ</a></li>
+        <li><a href="index.html#kontak">Kontak</a></li>
+      </ul>
+      <div class="nav-cta"><a href="#" class="btn nav-order-btn">🎈 Order Sekarang</a></div>
+      <button class="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<nav class="mobile-nav">
+  <ul class="mobile-nav-links">
+    <li><a href="index.html">🏠 Beranda</a></li>
+    <li><a href="produk.html">🛍️ Semua Produk</a></li>
+    <ul class="mobile-nav-sub">
+      <li><a href="decor.html">🎊 Balloon Decor</a></li>
+      <li><a href="bouquet.html">💐 Balloon Bouquet</a></li>
+      <li><a href="tepuk.html">👏 Balloon Tepuk</a></li>
+      <li><a href="baloncustombesar.html">🤖 Balon Custom Besar</a></li>
+    </ul>
+    <li><a href="galeri.html">🖼️ Galeri</a></li>
+    <li><a href="index.html#faq">❓ FAQ</a></li>
+  </ul>
+</nav>
+
+<!-- Page Hero -->
+<div class="page-hero">
+  <div class="container" style="position:relative;z-index:1">
+    <div class="breadcrumb" style="justify-content:center">
+      <a href="index.html">Beranda</a><span>/</span><span>Produk</span>
+    </div>
+    <div class="section-tag">🛍️ Semua Kategori</div>
+    <h1>Pilih <span>Kategori</span> Produk</h1>
+    <p>Dari dekorasi venue hingga buket cantik — semua tersedia dengan kustomisasi penuh sesuai kebutuhanmu.</p>
+  </div>
+</div>
+
+<!-- Categories -->
+<section class="produk-cats">
+  <div class="container">
+    <div class="produk-cats-grid">
+
+      <!-- Balloon Decor -->
+      <a href="decor.html" class="pcat-card fade-up">
+        <div class="pcat-hero" style="background:linear-gradient(135deg,#FFB3D9,#FF6BB3,#E91E8C)">🎊</div>
+        <div class="pcat-body">
+          <div class="pcat-meta">
+            <span class="pcat-pill">🎊 Dekorasi</span>
+            <span class="pcat-pill">Custom Design</span>
+          </div>
+          <h2 class="pcat-name">Balloon Decor</h2>
+          <p class="pcat-desc">Dekorasi balon untuk berbagai event — dari pesta ulang tahun anak yang meriah hingga wedding yang elegan. Tim profesional kami siap mewujudkan konsep impianmu.</p>
+          <div class="pcat-subs">
+            <span class="pcat-sub-tag">Ulang Tahun Anak</span>
+            <span class="pcat-sub-tag">Wedding & Engagement</span>
+            <span class="pcat-sub-tag">Anniversary</span>
+            <span class="pcat-sub-tag">Baby Shower</span>
+            <span class="pcat-sub-tag">Acara Kantor</span>
+            <span class="pcat-sub-tag">Gapura Event</span>
+          </div>
+          <div class="pcat-specs">
+            <div class="pcat-spec"><strong>Min. Order</strong><span>1 pcs / paket</span></div>
+            <div class="pcat-spec"><strong>Order</strong><span>Minimal H-4</span></div>
+            <div class="pcat-spec"><strong>Bahan</strong><span>Latex & Foil Premium</span></div>
+            <div class="pcat-spec"><strong>Include</strong><span>Jasa Pasang</span></div>
+          </div>
+          <div class="pcat-cta">
+            <div><div class="pcat-price">Rp 1.000.000 <small>/ mulai dari</small></div><div style="font-size:0.75rem;color:var(--gray)">s/d Rp 15.000.000</div></div>
+            <span class="pcat-btn">Lihat Produk →</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Balloon Bouquet -->
+      <a href="bouquet.html" class="pcat-card fade-up">
+        <div class="pcat-hero" style="background:linear-gradient(135deg,#FDE68A,#F0B429,#E6A200)">💐</div>
+        <div class="pcat-body">
+          <div class="pcat-meta">
+            <span class="pcat-pill" style="background:#FDE68A;color:#92400E">💐 Hadiah</span>
+            <span class="pcat-pill" style="background:#FDE68A;color:#92400E">Custom</span>
+          </div>
+          <h2 class="pcat-name">Balloon Bouquet</h2>
+          <p class="pcat-desc">Buket balon cantik yang sempurna sebagai hadiah untuk orang tersayang. Tersedia kombinasi bunga, boneka, hampers, hingga medali/plakat prestasi.</p>
+          <div class="pcat-subs">
+            <span class="pcat-sub-tag">Bouquet + Bunga</span>
+            <span class="pcat-sub-tag">Bouquet + Boneka</span>
+            <span class="pcat-sub-tag">Hampers + Bouquet</span>
+            <span class="pcat-sub-tag">Medali & Plakat</span>
+          </div>
+          <div class="pcat-specs">
+            <div class="pcat-spec"><strong>Min. Order</strong><span>1 pcs</span></div>
+            <div class="pcat-spec"><strong>Order</strong><span>Minimal H-1</span></div>
+            <div class="pcat-spec"><strong>Bahan</strong><span>Foil & Latex</span></div>
+            <div class="pcat-spec"><strong>Pengiriman</strong><span>Same Day Available</span></div>
+          </div>
+          <div class="pcat-cta">
+            <div><div class="pcat-price" style="color:#D97706">Rp 150.000 <small>/ mulai dari</small></div><div style="font-size:0.75rem;color:var(--gray)">s/d Rp 900.000</div></div>
+            <span class="pcat-btn" style="background:#F0B429">Lihat Produk →</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Balloon Tepuk -->
+      <a href="tepuk.html" class="pcat-card fade-up">
+        <div class="pcat-hero" style="background:linear-gradient(135deg,#A8EDEA,#56CCF2,#2F80ED)">👏</div>
+        <div class="pcat-body">
+          <div class="pcat-meta">
+            <span class="pcat-pill" style="background:#E0F2FE;color:#0369A1">👏 Party</span>
+            <span class="pcat-pill" style="background:#E0F2FE;color:#0369A1">Sablon</span>
+          </div>
+          <h2 class="pcat-name">Balloon Tepuk</h2>
+          <p class="pcat-desc">Balon tepuk custom dengan sablon logo atau design untuk party, lomba, konser, karnaval, dan acara seremonial. Tersedia 2 pilihan teknik sablon.</p>
+          <div class="pcat-subs">
+            <span class="pcat-sub-tag">Sablon Manual 1-2 Warna</span>
+            <span class="pcat-sub-tag">Sablon UV Printing</span>
+            <span class="pcat-sub-tag">Konser</span>
+            <span class="pcat-sub-tag">Karnaval</span>
+          </div>
+          <div class="pcat-specs">
+            <div class="pcat-spec"><strong>Min. Order</strong><span>50–100 pcs</span></div>
+            <div class="pcat-spec"><strong>Pengerjaan</strong><span>3–10 hari</span></div>
+            <div class="pcat-spec"><strong>Teknik</strong><span>Manual / UV Print</span></div>
+            <div class="pcat-spec"><strong>Sisi</strong><span>1 Sisi / 2 Sisi</span></div>
+          </div>
+          <div class="pcat-cta">
+            <div><div class="pcat-price" style="color:#2F80ED">Rp 4.000 <small>/ pcs mulai dari</small></div><div style="font-size:0.75rem;color:var(--gray)">MOQ 100 pcs</div></div>
+            <span class="pcat-btn" style="background:#2F80ED">Lihat Produk →</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Balon Custom Besar -->
+      <a href="baloncustombesar.html" class="pcat-card fade-up">
+        <div class="pcat-hero" style="background:linear-gradient(135deg,#C3FFA6,#56F7A2,#00B894)">🤖</div>
+        <div class="pcat-body">
+          <div class="pcat-meta">
+            <span class="pcat-pill" style="background:#D1FAE5;color:#065F46">🤖 Branding</span>
+            <span class="pcat-pill" style="background:#D1FAE5;color:#065F46">Custom Model</span>
+          </div>
+          <h2 class="pcat-name">Balon Custom Besar</h2>
+          <p class="pcat-desc">Balon raksasa custom model untuk keperluan branding dan promosi. Boneka joget balon, balon badut, dan maskot custom yang menarik perhatian massa.</p>
+          <div class="pcat-subs">
+            <span class="pcat-sub-tag">Boneka Joget</span>
+            <span class="pcat-sub-tag">Balon Badut</span>
+            <span class="pcat-sub-tag">Maskot Custom</span>
+            <span class="pcat-sub-tag">Branding Event</span>
+          </div>
+          <div class="pcat-specs">
+            <div class="pcat-spec"><strong>Min. Order</strong><span>1 pcs</span></div>
+            <div class="pcat-spec"><strong>Pengerjaan</strong><span>7–15 hari</span></div>
+            <div class="pcat-spec"><strong>Model</strong><span>Fully Custom</span></div>
+            <div class="pcat-spec"><strong>Harga</strong><span>Konsultasi</span></div>
+          </div>
+          <div class="pcat-cta">
+            <div><div class="pcat-price" style="color:#00B894">Harga Konsultasi</div><div style="font-size:0.75rem;color:var(--gray)">Tergantung ukuran & qty</div></div>
+            <span class="pcat-btn" style="background:#00B894">Lihat Produk →</span>
+          </div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- Footer sama seperti index -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="assets/img/logo.png" alt="Custom Balloon Arrangement">
+        <p>Spesialis dekorasi balon custom premium untuk setiap momen berharga.</p>
+      </div>
+      <div class="footer-col"><h5>Produk</h5><ul><li><a href="decor.html">Balloon Decor</a></li><li><a href="bouquet.html">Balloon Bouquet</a></li><li><a href="tepuk.html">Balloon Tepuk</a></li><li><a href="baloncustombesar.html">Balon Custom Besar</a></li></ul></div>
+      <div class="footer-col"><h5>Info</h5><ul><li><a href="galeri.html">Galeri</a></li><li><a href="index.html#faq">FAQ</a></li><li><a href="index.html#kontak">Kontak</a></li></ul></div>
+      <div class="footer-col"><h5>Kontak</h5><div class="footer-contact"><div class="footer-contact-item"><span class="ico">💬</span><span>+62 812-3456-7890</span></div><div class="footer-contact-item"><span class="ico">📸</span><span>@customballoonarrangement</span></div></div></div>
+    </div>
+    <div class="footer-bottom"><span>© 2021 Custom Balloon Arrangement. All rights reserved.</span><span>customballoonarrangement.com</span></div>
+  </div>
+</footer>
+
+<div class="float-trigger" title="Form Order Cepat">📋</div>
+<a href="https://wa.me/6289797977669" target="_blank" class="float-wa">
+  <svg viewBox="0 0 24 24" fill="currentColor" width="28" height="28"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/></svg>
+</a>
+<div class="float-form-panel">
+  <div class="ffp-header"><div><h4>📋 Form Order Cepat</h4><p>Isi & langsung kirim ke WhatsApp</p></div><button class="ffp-close">✕</button></div>
+  <form class="ffp-body" id="ffp-form">
+    <div class="ffp-field"><label>Kode & Nama Produk</label><input type="text" name="kode" placeholder="Contoh: BD01 - Birthday Decor" required></div>
+    <div class="ffp-field"><label>Variant / Warna</label><input type="text" name="variant" placeholder="Contoh: Pink + Gold"></div>
+    <div class="ffp-field"><label>Qty</label><input type="number" name="qty" id="ffp-qty" value="1" min="1"></div>
+    <input type="hidden" name="price" id="ffp-price" value="0">
+    <div class="ffp-field"><label>Nama Pemesan</label><input type="text" name="nama" placeholder="Nama lengkap Anda" required></div>
+    <div class="ffp-field"><label>Jenis Acara</label><select name="acara"><option value="">-- Pilih Acara --</option><option>Ulang Tahun Anak</option><option>Wedding / Engagement</option><option>Anniversary</option><option>Baby Shower</option><option>Acara Kantor</option><option>Wisuda</option><option>Konser / Event</option><option>Lainnya</option></select></div>
+    <div class="ffp-field"><label>Tanggal Pengiriman</label><input type="date" name="tanggal"></div>
+    <div class="ffp-field"><label>Catatan</label><textarea name="catatan" placeholder="Warna tema, pesan khusus, dll..."></textarea></div>
+    <div class="ffp-total"><span>Estimasi Total:</span><strong id="ffp-total-val">Konsultasi</strong></div>
+    <button type="submit" class="ffp-submit">Kirim via WhatsApp</button>
+  </form>
+</div>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>

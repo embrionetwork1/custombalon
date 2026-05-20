@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Balloon Bouquet – Custom Balloon Arrangement</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/category.css">
+  <link rel="icon" href="assets/img/logo.png" type="image/png">
+  <style>
+    body { padding-top: 72px; }
+    .page-hero { background: linear-gradient(135deg,#FDE68A,#F0B429,#E6A200); padding: 60px 0 48px; text-align: center; }
+    .page-hero h1 { font-family: var(--font-display); font-size: clamp(2rem,5vw,3rem); color: var(--white); }
+    .page-hero p { color: rgba(255,255,255,0.85); max-width: 500px; margin: 10px auto 0; }
+    .page-hero .breadcrumb a, .page-hero .breadcrumb span { color: rgba(255,255,255,0.7); }
+    .catalog-section { padding: 60px 0 80px; }
+    .search-bar { display: flex; gap: 12px; margin-bottom: 24px; align-items: center; flex-wrap: wrap; }
+    .search-input-wrap { flex: 1; position: relative; min-width: 240px; }
+    .search-input-wrap input { width:100%; padding:12px 16px 12px 44px; border:1.5px solid #E5E7EB; border-radius:100px; font-family:var(--font-body); font-size:0.9rem; transition:var(--transition); }
+    .search-input-wrap input:focus { outline:none; border-color:var(--gold); box-shadow:0 0 0 3px rgba(240,180,41,0.15); }
+    .search-icon { position:absolute; left:16px; top:50%; transform:translateY(-50%); color:var(--gray); }
+    .subcat-tabs { display:flex; gap:8px; margin-bottom:28px; flex-wrap:wrap; }
+    .subcat-tab { padding:8px 18px; border-radius:100px; border:1.5px solid #E5E7EB; font-size:0.82rem; font-weight:500; color:var(--gray); cursor:pointer; transition:var(--transition); background:var(--white); }
+    .subcat-tab:hover, .subcat-tab.active { border-color:#F0B429; background:#FEF9E7; color:#92400E; }
+    .results-count { color:var(--gray); font-size:0.875rem; margin-bottom:20px; }
+    .results-count strong { color:var(--dark); }
+    /* Gold sidebar accents */
+    .sidebar .chip:hover, .sidebar .chip.active { border-color:#F0B429; background:#FEF9E7; color:#92400E; }
+    @media (max-width:1024px) { .sidebar { display:none; } .page-layout { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo"><img src="assets/img/logo.png" alt="Custom Balloon Arrangement"></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Beranda</a></li>
+        <li>
+          <a href="produk.html" class="active">Produk <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14"><path d="M6 9l6 6 6-6"/></svg></a>
+          <ul class="dropdown-menu">
+            <li><a href="decor.html"><span class="dd-icon">🎊</span><div><strong>Balloon Decor</strong><br><small>Dekorasi event & venue</small></div></a></li>
+            <li><a href="bouquet.html"><span class="dd-icon">💐</span><div><strong>Balloon Bouquet</strong><br><small>Buket & hadiah cantik</small></div></a></li>
+            <li><a href="tepuk.html"><span class="dd-icon">👏</span><div><strong>Balloon Tepuk</strong><br><small>Sablon logo & branding</small></div></a></li>
+            <li><a href="baloncustombesar.html"><span class="dd-icon">🤖</span><div><strong>Balon Custom Besar</strong><br><small>Boneka joget & maskot</small></div></a></li>
+          </ul>
+        </li>
+        <li><a href="galeri.html">Galeri</a></li>
+        <li><a href="index.html#faq">FAQ</a></li>
+        <li><a href="index.html#kontak">Kontak</a></li>
+      </ul>
+      <div class="nav-cta"><a href="produk.html" class="btn nav-order-btn">🎈 Order Sekarang</a></div>
+      <button class="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<nav class="mobile-nav">
+  <ul class="mobile-nav-links">
+    <li><a href="index.html">🏠 Beranda</a></li>
+    <li><a href="produk.html">🛍️ Semua Produk</a></li>
+    <ul class="mobile-nav-sub">
+      <li><a href="decor.html">🎊 Balloon Decor</a></li>
+      <li><a href="bouquet.html">💐 Balloon Bouquet</a></li>
+      <li><a href="tepuk.html">👏 Balloon Tepuk</a></li>
+      <li><a href="baloncustombesar.html">🤖 Balon Custom Besar</a></li>
+    </ul>
+  </ul>
+</nav>
+
+<div class="page-hero">
+  <div class="container">
+    <div class="breadcrumb" style="justify-content:center">
+      <a href="index.html">Beranda</a><span style="color:rgba(255,255,255,0.4)">/</span>
+      <a href="produk.html">Produk</a><span style="color:rgba(255,255,255,0.4)">/</span>
+      <span style="color:var(--white)">Balloon Bouquet</span>
+    </div>
+    <h1>💐 Balloon Bouquet</h1>
+    <p>Buket balon cantik untuk hadiah wisuda, ulang tahun, anniversary, dan momen spesial lainnya.</p>
+  </div>
+</div>
+
+<section class="catalog-section">
+  <div class="container">
+    <div class="page-layout">
+
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <div class="sidebar-header"><h3>🔍 Filter Produk</h3></div>
+
+        <div class="sidebar-section">
+          <h4>Jenis Hadiah</h4>
+          <div class="filter-chips" data-multi="false">
+            <button class="chip chip-occasion active" data-val="all">Semua</button>
+            <button class="chip chip-occasion" data-val="wisuda">Wisuda</button>
+            <button class="chip chip-occasion" data-val="birthday">Ulang Tahun</button>
+            <button class="chip chip-occasion" data-val="anniversary">Anniversary</button>
+            <button class="chip chip-occasion" data-val="valentine">Valentine</button>
+            <button class="chip chip-occasion" data-val="prestasi">Prestasi</button>
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <h4>Range Harga</h4>
+          <div class="price-range">
+            <input type="range" id="price-range" min="150" max="900" value="900" step="50">
+            <div class="price-labels"><span>Rp 150rb</span><span id="price-label">Rp 900.000</span></div>
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <h4>Tipe Bouquet</h4>
+          <div class="filter-chips" data-multi="true">
+            <button class="chip">Buket Bunga</button>
+            <button class="chip">+ Boneka</button>
+            <button class="chip">+ Hampers</button>
+            <button class="chip">+ Plakat</button>
+            <button class="chip">Mini</button>
+            <button class="chip">Jumbo</button>
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <div style="background:var(--pink-pale);border-radius:var(--radius-sm);padding:14px;margin-bottom:14px;font-size:0.82rem;color:var(--gray);line-height:1.6;">
+            <strong style="color:var(--pink);display:block;margin-bottom:4px">⚡ Info Order</strong>
+            Min. order H-1 hari sebelum pengiriman. Same-day order tersedia s/d jam 10.00 WIB (terbatas).
+          </div>
+          <a href="https://wa.me/6289797977669?text=Halo%2C%20saya%20mau%20order%20Balloon%20Bouquet%20%F0%9F%92%90" target="_blank" class="btn btn-primary" style="width:100%;justify-content:center;font-size:0.85rem">💬 Order via WA</a>
+        </div>
+      </aside>
+
+      <!-- MAIN -->
+      <div>
+        <div class="search-bar">
+          <div class="search-input-wrap">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="product-search" placeholder="Cari produk bouquet...">
+          </div>
+        </div>
+
+        <div class="subcat-tabs">
+          <button class="subcat-tab active" data-subcat="all">Semua</button>
+          <button class="subcat-tab" data-subcat="mini">🌸 Mini</button>
+          <button class="subcat-tab" data-subcat="medium">🌷 Medium</button>
+          <button class="subcat-tab" data-subcat="jumbo">🌹 Jumbo</button>
+          <button class="subcat-tab" data-subcat="boneka">🧸 + Boneka</button>
+          <button class="subcat-tab" data-subcat="hampers">🎁 + Hampers</button>
+          <button class="subcat-tab" data-subcat="plakat">🏆 + Plakat</button>
+        </div>
+
+        <p class="results-count">Menampilkan <strong id="result-count">12</strong> produk</p>
+
+        <div class="products-grid" id="products-grid">
+
+          <div class="product-card" data-occasion="wisuda" data-price="350000" data-subcat="medium" onclick="location.href='bb01.html'">
+            <div class="card-img">
+              <div style="width:100%;height:100%;background:linear-gradient(135deg,#FFD6EC,#FF6BB3);display:flex;align-items:center;justify-content:center;font-size:4rem;">💐</div>
+              <span class="card-badge hot">Best Seller</span>
+            </div>
+            <div class="card-body">
+              <div class="card-code">BB-01</div>
+              <div class="card-name">Bouquet Wisuda Pink Elegant</div>
+              <div class="card-price">Rp 350.000 <small>/ pcs</small></div>
+              <a href="bb01.html" class="card-btn">Lihat Detail →</a>
+            </div>
+          </div>
+
+          <div class="product-card" data-occasion="wisuda" data-price="500000" data-subcat="boneka">
+            <div class="card-img">
+              <div style="width:100%;height:100%;background:linear-gradient(135deg,#FDE68A,#F0B429);display:flex;align-items:center;justify-content:center;font-size:4rem;">🧸</div>
+              <span class="card-badge">Populer</span>
+            </div>
+            <div class="card-body">
+              <div class="card-code">BB-02</div>
+              <div class="card-name">Bouquet + Boneka Teddy Bear</div>
+              <div class="card-price">Rp 500.000 <small>/ pcs</small></div>
+              <a href="#" class="card-btn">Lihat Detail →</a>
+            </div>
+          </div>
+
+          <div class="product-card" data-occasion="prestasi" data-price="650000" data-subcat="plakat">
+            <div class="card-img">
+              <div style="width:100%;height:100%;background:linear-gradient(135deg,#A8EDEA,#56CCF2);display:flex;align-items:center;justify-content:center;font-size:4rem;">🏆</div>
+            </div>
+            <div class="card-body">
+              <div class="card-code">BB-03</div>
+              <div class="card-name">Bouquet + Medali Prestasi</div>
+              <div class="card-price">Rp 650.000 <small>/ pcs</small></div>
+              <a href="#" class="card-btn">Lihat Detail →</a>
+            </div>
+          </div>
+
+          <div class="product-card" data-occasion="birthday" data-price="250000" data-subcat="mini">
+            <div class="card-img">
+              <div style="width:100%;height:100%;background:linear-gradient(135deg,#E0C3FC,#9B59B6);display:flex;align-items:center;justify-content:center;font-size:4rem;">🎁</div>
+            </div>
+            <div class="card-body">
+              <div class="card-code">BB-04</div>
+              <div class="card-name">Mini Bouquet Birthday Pastel</div>
+              <div class="card-price">Rp 250.000 <small>/ pcs</small></div>
+              <a href="#" class="card-btn">Lihat Detail →</a>
+            </div>
+          </div>
+
+          <div class="product-card" data-occasion="anniversary" data-price="450000" data-subcat="medium">
+            <div class="card-img">
+              <div style="width:100%;height:100%;background:linear-gradient(135deg,#FFB3D9,#E91E8C);display:flex;align-items:center;justify-content:center;font-size:4rem;">❤️</div>
+            </div>
+            <div class="card-body">
+              <div class="card-code">BB-05</div>
+              <div class="card-name">Bouquet Anniversary Romantic</div>
+              <div class="card-price">Rp 450.000 <small>/ pcs</small></div>
+              <a href="#" class="card-btn">Lihat Detail →</a>
+            </div>
+          </div>
+
+          <div class="product-card" data-occasion="wisuda" data-price="750000" data-subcat="hampers">
+            <div class="card-img">
+              <div style="width:100%;height:100%;background:linear-gradient(135deg,#C3FFA6,#00B894);display:flex;align-items:center;justify-content:center;font-size:4rem;">🎀</div>
+              <span class="card-badge hot">Premium</span>
+            </div>
+            <div class="card-body">
+              <div class="card-code">BB-06</div>
+              <div class="card-name">Bouquet + Hampers Wisuda</div>
+              <div class="card-price">Rp 750.000 <small>/ pcs</small></div>
+              <a href="#" class="card-btn">Lihat Detail →</a>
+            </div>
+          </div>
+
+          <div class="product-card" data-occasion="valentine" data-price="400000" data-subcat="medium">
+            <div class="card-img">
+              <div style="width:100%;height:100%;background:linear-gradient(135deg,#FF6B6B,#EE0979);display:flex;align-items:center;justify-content:center;font-size:4rem;">💝</div>
+            </div>
+            <div class="card-body">
+              <div class="card-code">BB-07</div>
+              <div class="card-name">Bouquet Valentine Red Heart</div>
+              <div class="card-price">Rp 400.000 <small>/ pcs</small></div>
+              <a href="#" class="card-btn">Lihat Detail →</a>
+            </div>
+          </div>
+
+          <div class="product-card" data-occasion="wisuda" data-price="900000" data-subcat="jumbo">
+            <div class="card-img">
+              <div style="width:100%;height:100%;background:linear-gradient(135deg,#667eea,#764ba2);display:flex;align-items:center;justify-content:center;font-size:4rem;">🎓</div>
+              <span class="card-badge hot">Jumbo</span>
+            </div>
+            <div class="card-body">
+              <div class="card-code">BB-08</div>
+              <div class="card-name">Jumbo Bouquet Wisuda Premium</div>
+              <div class="card-price">Rp 900.000 <small>/ pcs</small></div>
+              <a href="#" class="card-btn">Lihat Detail →</a>
+            </div>
+          </div>
+
+          <div class="product-card" data-occasion="birthday" data-price="150000" data-subcat="mini">
+            <div class="card-img">
+              <div style="width:100%;height:100%;background:linear-gradient(135deg,#FFAFBD,#FFC3A0);display:flex;align-items:center;justify-content:center;font-size:4rem;">🌸</div>
+            </div>
+            <div class="card-body">
+              <div class="card-code">BB-09</div>
+              <div class="card-name">Mini Bouquet Basic Colorful</div>
+              <div class="card-price">Rp 150.000 <small>/ pcs</small></div>
+              <a href="#" class="card-btn">Lihat Detail →</a>
+            </div>
+          </div>
+
+          <div class="product-card" data-occasion="prestasi" data-price="600000" data-subcat="plakat">
+            <div class="card-img">
+              <div style="width:100%;height:100%;background:linear-gradient(135deg,#F9D423,#F83600);display:flex;align-items:center;justify-content:center;font-size:4rem;">🥇</div>
+            </div>
+            <div class="card-body">
+              <div class="card-code">BB-10</div>
+              <div class="card-name">Bouquet + Plakat Prestasi Emas</div>
+              <div class="card-price">Rp 600.000 <small>/ pcs</small></div>
+              <a href="#" class="card-btn">Lihat Detail →</a>
+            </div>
+          </div>
+
+          <div class="product-card" data-occasion="anniversary" data-price="800000" data-subcat="boneka">
+            <div class="card-img">
+              <div style="width:100%;height:100%;background:linear-gradient(135deg,#FCA5A5,#EF4444);display:flex;align-items:center;justify-content:center;font-size:4rem;">🐻</div>
+            </div>
+            <div class="card-body">
+              <div class="card-code">BB-11</div>
+              <div class="card-name">Bouquet Premium + Boneka Couple</div>
+              <div class="card-price">Rp 800.000 <small>/ pcs</small></div>
+              <a href="#" class="card-btn">Lihat Detail →</a>
+            </div>
+          </div>
+
+          <div class="product-card" data-occasion="birthday" data-price="350000" data-subcat="medium">
+            <div class="card-img">
+              <div style="width:100%;height:100%;background:linear-gradient(135deg,#A8EDEA,#6EE7F7);display:flex;align-items:center;justify-content:center;font-size:4rem;">🎉</div>
+              <span class="card-badge">New</span>
+            </div>
+            <div class="card-body">
+              <div class="card-code">BB-12</div>
+              <div class="card-name">Bouquet Birthday Surprise Box</div>
+              <div class="card-price">Rp 350.000 <small>/ pcs</small></div>
+              <a href="#" class="card-btn">Lihat Detail →</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><img src="assets/img/logo.png" alt="Custom Balloon Arrangement"><p>Spesialis dekorasi balon custom premium untuk setiap momen berharga.</p></div>
+      <div class="footer-col"><h5>Produk</h5><ul><li><a href="decor.html">Balloon Decor</a></li><li><a href="bouquet.html">Balloon Bouquet</a></li><li><a href="tepuk.html">Balloon Tepuk</a></li><li><a href="baloncustombesar.html">Balon Custom Besar</a></li></ul></div>
+      <div class="footer-col"><h5>Info</h5><ul><li><a href="galeri.html">Galeri</a></li><li><a href="index.html#faq">FAQ</a></li><li><a href="index.html#kontak">Kontak</a></li></ul></div>
+      <div class="footer-col"><h5>Kontak</h5><div class="footer-contact"><div class="footer-contact-item"><span class="ico">💬</span><span>+62 812-3456-7890</span></div></div></div>
+    </div>
+    <div class="footer-bottom"><span>© 2021 Custom Balloon Arrangement. All rights reserved.</span><span>customballoonarrangement.com</span></div>
+  </div>
+</footer>
+
+<div class="float-trigger">📋</div>
+<a href="https://wa.me/6289797977669" target="_blank" class="float-wa">
+  <svg viewBox="0 0 24 24" fill="currentColor" width="28" height="28"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/></svg>
+</a>
+<div class="float-form-panel">
+  <div class="ffp-header"><div><h4>📋 Form Order Cepat</h4><p>Isi & langsung kirim ke WhatsApp</p></div><button class="ffp-close">✕</button></div>
+  <form class="ffp-body" id="ffp-form">
+    <div class="ffp-field"><label>Kode & Nama Produk</label><input type="text" name="kode" placeholder="Contoh: BB01 - Bouquet Wisuda" required></div>
+    <div class="ffp-field"><label>Variant / Warna</label><input type="text" name="variant" placeholder="Contoh: Pink Pastel"></div>
+    <div class="ffp-field"><label>Qty</label><input type="number" name="qty" id="ffp-qty" value="1" min="1"></div>
+    <input type="hidden" id="ffp-price" value="0">
+    <div class="ffp-field"><label>Nama Pemesan</label><input type="text" name="nama" placeholder="Nama lengkap Anda" required></div>
+    <div class="ffp-field"><label>Jenis Acara</label><select name="acara"><option value="">-- Pilih Acara --</option><option>Wisuda</option><option>Ulang Tahun</option><option>Anniversary</option><option>Valentine</option><option>Prestasi</option><option>Lainnya</option></select></div>
+    <div class="ffp-field"><label>Tanggal Pengiriman</label><input type="date" name="tanggal"></div>
+    <div class="ffp-field"><label>Catatan</label><textarea name="catatan" placeholder="Pesan di balon, warna, dll..."></textarea></div>
+    <div class="ffp-total"><span>Estimasi Total:</span><strong id="ffp-total-val">Konsultasi</strong></div>
+    <button type="submit" class="ffp-submit">Kirim via WhatsApp</button>
+  </form>
+</div>
+
+<script src="assets/js/main.js"></script>
+<script>
+  document.querySelectorAll('.subcat-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.subcat-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const subcat = tab.dataset.subcat;
+      let count = 0;
+      document.querySelectorAll('.product-card').forEach(card => {
+        const match = subcat === 'all' || card.dataset.subcat === subcat;
+        card.style.display = match ? '' : 'none';
+        if (match) count++;
+      });
+      document.getElementById('result-count').textContent = count;
+    });
+  });
+</script>
+</body>
+</html>

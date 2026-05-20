@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galeri – Custom Balloon Arrangement</title>
+  <meta name="description" content="Lihat foto-foto hasil karya dekorasi balon custom kami — dari proses pengerjaan hingga hasil akhir yang memukau.">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="assets/img/logo.png" type="image/png">
+  <style>
+    body { padding-top: 72px; }
+
+    /* ── PAGE HERO ── */
+    .gallery-hero {
+      background: linear-gradient(135deg, #FFF0F8, #FFFFFF, #FFF8E6);
+      padding: 60px 0 56px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .gallery-hero::before {
+      content: '';
+      position: absolute;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(233,30,140,0.08), transparent 70%);
+      top: -150px; right: -100px;
+      pointer-events: none;
+    }
+
+    /* ── FILTER TABS ── */
+    .gallery-filter-bar {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 40px 0 32px;
+    }
+
+    .gf-tab {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 20px;
+      border-radius: 100px;
+      border: 1.5px solid #E5E7EB;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--gray);
+      cursor: pointer;
+      transition: var(--transition);
+      background: var(--white);
+      font-family: var(--font-body);
+    }
+
+    .gf-tab:hover,
+    .gf-tab.active {
+      border-color: var(--pink);
+      background: var(--pink-pale);
+      color: var(--pink);
+    }
+
+    .gf-tab .gf-count {
+      background: var(--gray-light);
+      color: var(--gray);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 100px;
+      transition: var(--transition);
+    }
+
+    .gf-tab.active .gf-count {
+      background: var(--pink);
+      color: var(--white);
+    }
+
+    /* ── MASONRY GRID ── */
+    .gallery-masonry {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .gallery-card {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+      background: var(--pink-pale);
+    }
+
+    /* Vary row spans for masonry feel */
+    .gallery-card:nth-child(1)  { grid-row: span 2; }
+    .gallery-card:nth-child(5)  { grid-column: span 2; }
+    .gallery-card:nth-child(9)  { grid-row: span 2; }
+    .gallery-card:nth-child(13) { grid-column: span 2; }
+
+    .gallery-card-inner {
+      width: 100%;
+      height: 100%;
+      min-height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      transition: transform 0.5s ease;
+    }
+
+    .gallery-card:nth-child(1) .gallery-card-inner,
+    .gallery-card:nth-child(9) .gallery-card-inner { min-height: 420px; font-size: 6rem; }
+
+    .gallery-card:nth-child(5) .gallery-card-inner,
+    .gallery-card:nth-child(13) .gallery-card-inner { min-height: 240px; }
+
+    .gallery-card:hover .gallery-card-inner { transform: scale(1.06); }
+
+    .gallery-card-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(233,30,140,0.65);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      opacity: 0;
+      transition: var(--transition);
+    }
+
+    .gallery-card:hover .gallery-card-overlay { opacity: 1; }
+
+    .overlay-icon { font-size: 2rem; color: var(--white); }
+    .overlay-label {
+      color: var(--white);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-align: center;
+      padding: 0 12px;
+    }
+
+    .gallery-card-tag {
+      position: absolute;
+      top: 12px; left: 12px;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(8px);
+      color: var(--pink);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 100px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* ── STATS ── */
+    .gallery-stats {
+      display: flex;
+      gap: 0;
+      justify-content: center;
+      margin: 48px 0 56px;
+      background: var(--white);
+      border-radius: var(--radius-xl);
+      border: 1px solid rgba(233,30,140,0.1);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .gstat {
+      flex: 1;
+      padding: 28px 20px;
+      text-align: center;
+      border-right: 1px solid rgba(233,30,140,0.08);
+    }
+
+    .gstat:last-child { border-right: none; }
+
+    .gstat-num {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--pink);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .gstat-label {
+      font-size: 0.8rem;
+      color: var(--gray);
+    }
+
+    /* ── LIGHTBOX PLACEHOLDER ── */
+    .lightbox-note {
+      text-align: center;
+      padding: 32px 20px;
+      background: var(--pink-pale);
+      border-radius: var(--radius-xl);
+      margin: 48px 0;
+      border: 1px dashed rgba(233,30,140,0.25);
+    }
+
+    .lightbox-note h3 { font-family: var(--font-display); font-size: 1.2rem; color: var(--dark); margin: 12px 0 8px; }
+    .lightbox-note p { color: var(--gray); font-size: 0.875rem; max-width: 500px; margin: 0 auto 20px; }
+
+    /* ── CTA BOTTOM ── */
+    .gallery-cta {
+      background: linear-gradient(135deg, var(--pink), var(--pink-deep));
+      border-radius: var(--radius-xl);
+      padding: 48px 40px;
+      text-align: center;
+      margin: 60px 0 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .gallery-cta::before {
+      content: '🎈';
+      position: absolute;
+      font-size: 8rem;
+      opacity: 0.08;
+      top: -10px; left: -20px;
+    }
+
+    .gallery-cta::after {
+      content: '🎀';
+      position: absolute;
+      font-size: 6rem;
+      opacity: 0.08;
+      bottom: -10px; right: -10px;
+    }
+
+    .gallery-cta h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+
+    .gallery-cta p { color: rgba(255,255,255,0.8); font-size: 0.95rem; margin-bottom: 28px; }
+
+    .gallery-cta .cta-btns {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .gallery-masonry { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      .gallery-masonry { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .gallery-card:nth-child(1),
+      .gallery-card:nth-child(9)  { grid-row: span 1; }
+      .gallery-card:nth-child(5),
+      .gallery-card:nth-child(13) { grid-column: span 1; }
+      .gallery-stats { flex-wrap: wrap; }
+      .gstat { flex: 1 1 50%; border-bottom: 1px solid rgba(233,30,140,0.08); }
+    }
+
+    @media (max-width: 480px) {
+      .gallery-masonry { grid-template-columns: repeat(2, 1fr); }
+      .gallery-cta { padding: 32px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo"><img src="assets/img/logo.png" alt="Custom Balloon Arrangement"></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Beranda</a></li>
+        <li>
+          <a href="produk.html">Produk <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14"><path d="M6 9l6 6 6-6"/></svg></a>
+          <ul class="dropdown-menu">
+            <li><a href="decor.html"><span class="dd-icon">🎊</span><div><strong>Balloon Decor</strong><br><small>Dekorasi event & venue</small></div></a></li>
+            <li><a href="bouquet.html"><span class="dd-icon">💐</span><div><strong>Balloon Bouquet</strong><br><small>Buket & hadiah cantik</small></div></a></li>
+            <li><a href="tepuk.html"><span class="dd-icon">👏</span><div><strong>Balloon Tepuk</strong><br><small>Sablon logo & branding</small></div></a></li>
+            <li><a href="baloncustombesar.html"><span class="dd-icon">🤖</span><div><strong>Balon Custom Besar</strong><br><small>Boneka joget & maskot</small></div></a></li>
+          </ul>
+        </li>
+        <li><a href="galeri.html" class="active">Galeri</a></li>
+        <li><a href="index.html#faq">FAQ</a></li>
+        <li><a href="index.html#kontak">Kontak</a></li>
+      </ul>
+      <div class="nav-cta"><a href="produk.html" class="btn nav-order-btn">🎈 Order Sekarang</a></div>
+      <button class="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<nav class="mobile-nav">
+  <ul class="mobile-nav-links">
+    <li><a href="index.html">🏠 Beranda</a></li>
+    <li><a href="produk.html">🛍️ Semua Produk</a></li>
+    <ul class="mobile-nav-sub">
+      <li><a href="decor.html">🎊 Balloon Decor</a></li>
+      <li><a href="bouquet.html">💐 Balloon Bouquet</a></li>
+      <li><a href="tepuk.html">👏 Balloon Tepuk</a></li>
+      <li><a href="baloncustombesar.html">🤖 Balon Custom Besar</a></li>
+    </ul>
+    <li><a href="galeri.html">🖼️ Galeri</a></li>
+    <li><a href="index.html#faq">❓ FAQ</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="gallery-hero">
+  <div class="container" style="position:relative;z-index:1">
+    <div class="breadcrumb" style="justify-content:center;margin-bottom:20px">
+      <a href="index.html">Beranda</a><span>/</span><span>Galeri</span>
+    </div>
+    <div class="section-tag fade-up">📸 Portfolio Karya</div>
+    <h1 class="section-title fade-up">Galeri <span>Karya Kami</span></h1>
+    <p class="section-sub fade-up" style="margin:12px auto 0;text-align:center">
+      Lihat foto-foto nyata dari pekerjaan kami — mulai proses pengerjaan, hasil akhir, hingga senyum bahagia pelanggan.
+    </p>
+  </div>
+</div>
+
+<div class="container">
+  <!-- STATS -->
+  <div class="gallery-stats fade-up">
+    <div class="gstat"><div class="gstat-num">500+</div><div class="gstat-label">Event Selesai</div></div>
+    <div class="gstat"><div class="gstat-num">48</div><div class="gstat-label">Kota Dijangkau</div></div>
+    <div class="gstat"><div class="gstat-num">4.9★</div><div class="gstat-label">Rating Rata-rata</div></div>
+    <div class="gstat"><div class="gstat-num">200+</div><div class="gstat-label">Klien Setia</div></div>
+  </div>
+
+  <!-- FILTER TABS -->
+  <div class="gallery-filter-bar fade-up">
+    <button class="gf-tab active" data-cat="all">🖼️ Semua <span class="gf-count">18</span></button>
+    <button class="gf-tab" data-cat="decor">🎊 Balloon Decor <span class="gf-count">6</span></button>
+    <button class="gf-tab" data-cat="bouquet">💐 Bouquet <span class="gf-count">4</span></button>
+    <button class="gf-tab" data-cat="tepuk">👏 Balloon Tepuk <span class="gf-count">3</span></button>
+    <button class="gf-tab" data-cat="custom">🤖 Custom Besar <span class="gf-count">2</span></button>
+    <button class="gf-tab" data-cat="proses">🛠️ Proses <span class="gf-count">2</span></button>
+    <button class="gf-tab" data-cat="customer">😍 Foto Pelanggan <span class="gf-count">1</span></button>
+  </div>
+
+  <!-- GALLERY GRID -->
+  <div class="gallery-masonry fade-up" id="gallery-grid">
+
+    <div class="gallery-card" data-cat="decor">
+      <div class="gallery-card-inner" style="background:linear-gradient(135deg,#FFB3D9,#FF6BB3,#E91E8C)">🎊</div>
+      <span class="gallery-card-tag">Birthday</span>
+      <div class="gallery-card-overlay"><div class="overlay-icon">🔍</div><div class="overlay-label">Birthday Arch Pink Gold</div></div>
+    </div>
+
+    <div class="gallery-card" data-cat="decor">
+      <div class="gallery-card-inner" style="background:linear-gradient(135deg,#E0C3FC,#9B59B6)">🎉</div>
+      <span class="gallery-card-tag">Birthday</span>
+      <div class="gallery-card-overlay"><div class="overlay-icon">🔍</div><div class="overlay-label">Full Room Pastel</div></div>
+    </div>
+
+    <div class="gallery-card" data-cat="bouquet">
+      <div class="gallery-card-inner" style="background:linear-gradient(135deg,#FDE68A,#F0B429)">💐</div>
+      <span class="gallery-card-tag">Bouquet</span>
+      <div class="gallery-card-overlay"><div class="overlay-icon">🔍</div><div class="overlay-label">Bouquet Wisuda Pink</div></div>
+    </div>
+
+    <div class="gallery-card" data-cat="decor">
+      <div class="gallery-card-inner" style="background:linear-gradient(135deg,#FDE68A,#E6A200,#B8860B)">💒</div>
+      <span class="gallery-card-tag">Wedding</span>
+      <div class="gallery-card-overlay"><div class="overlay-icon">🔍</div><div class="overlay-label">Wedding Gate White Gold</div></div>
+    </div>
+
+    <div class="gallery-card" data-cat="decor">
+      <div class="gallery-card-inner" style="background:linear-gradient(135deg,#A8EDEA,#56CCF2,#2F80ED)">💑</div>
+      <span class="gallery-card-tag">Anniversary</span>
+      <div class="gallery-card-overlay"><div class="overlay-icon">🔍</div><div class="overlay-label">Anniversary Romantic</div></div>
+    </div>
+
+    <div class="gallery-card" data-cat="bouquet">
+      <div class="gallery-card-inner" style="background:linear-gradient(135deg,#FFD6EC,#E91E8C)">🧸</div>
+      <span class="gallery-card-tag">Bouquet</span>
+      <div class="gallery-card-overlay"><div class="overlay-icon">🔍</div><div class="overlay-label">Bouquet + Boneka</div></div>
+    </div>
+
+    <div class="gallery-card" data-cat="tepuk">
+      <div class="gallery-card-inner" style="background:linear-gradient(135deg,#56CCF2,#2F80ED)">👏</div>
+      <span class="gallery-card-tag">Tepuk</span>
+      <div class="gallery-card-overlay"><div class="overlay-icon">🔍</div><div class="overlay-label">Balloon Tepuk Sablon</div></div>
+    </div>
+
+    <div class="gallery-card" data-cat="proses">
+      <div class="gallery-card-inner" style="background:linear-gradient(135deg,#C3FFA6,#56F7A2)">🛠️</div>
+      <span class="gallery-card-tag">Proses</span>
+      <div class="gallery-card-overlay"><div class="overlay-icon">🔍</div><div class="overlay-label">Workshop & Proses</div></div>
+    </div>
+
+    <div class="gallery-card" data-cat="decor">
+      <div class="gallery-card-inner" style="background:linear-gradient(135deg,#B3E5FC,#81D4FA)">👶</div>
+      <span class="gallery-card-tag">Baby Shower</span>
+      <div class="gallery-card-overlay"><div class="overlay-icon">🔍</div><div class="overlay-label">Baby Shower Decor</div></div>
+    </div>
+
+    <div class="gallery-card" data-cat="tepuk">
+      <div class="gallery-card-inner" style="background:linear-gradient(135deg,#667eea,#764ba2)">🎵</div>
+      <span class="gallery-card-tag">Konser</span>
+      <div class="gallery-card-overlay"><div class="overlay-icon">🔍</div><div class="overlay-label">Balloon Tepuk Konser UV Print</div></div>
+    </div>
+
+    <div class="gallery-card" data-cat="bouquet">
+      <div class="gallery-card-inner" style="background:linear-gradient(135deg,#C3FFA6,#00B894)">🏆</div>
+      <span class="gallery-card-tag">Bouquet</span>
+      <div class="gallery-card-overlay"><div class="overlay-icon">🔍</div><div class="overlay-label">Bouquet + Medali Prestasi</div></div>
+    </div>
+
+    <div class="gallery-card" data-cat="custom">
+      <div class="gallery-card-inner" style="background:linear-gradient(135deg,#C3FFA6,#56F7A2,#00B894)">💃</div>
+      <span class="gallery-card-tag">Custom Besar</span>
+      <div class="gallery-card-overlay"><div class="overlay-icon">🔍</div><div class="overlay-label">Boneka Joget Balon</div></div>
+    </div>
+
+    <div class="gallery-card" data-cat="decor">
+      <div class="gallery-card-inner" style="background:linear-gradient(135deg,#C3FFA6,#00B894)">🏢</div>
+      <span class="gallery-card-tag">Kantor</span>
+      <div class="gallery-card-overlay"><div class="overlay-icon">🔍</div><div class="overlay-label">Corporate Event Decor</div></div>
+    </div>
+
+    <div class="gallery-card" data-cat="proses">
+      <div class="gallery-card-inner" style="background:linear-gradient(135deg,#FDE68A,#F0B429)">🎨</div>
+      <span class="gallery-card-tag">Proses</span>
+      <div class="gallery-card-overlay"><div class="overlay-icon">🔍</div><div class="overlay-label">Proses Pembuatan Arch</div></div>
+    </div>
+
+    <div class="gallery-card" data-cat="custom">
+      <div class="gallery-card-inner" style="background:linear-gradient(135deg,#667eea,#764ba2)">🤖</div>
+      <span class="gallery-card-tag">Maskot</span>
+      <div class="gallery-card-overlay"><div class="overlay-icon">🔍</div><div class="overlay-label">Maskot Custom Brand</div></div>
+    </div>
+
+    <div class="gallery-card" data-cat="bouquet">
+      <div class="gallery-card-inner" style="background:linear-gradient(135deg,#FF6B6B,#EE0979)">💝</div>
+      <span class="gallery-card-tag">Bouquet</span>
+      <div class="gallery-card-overlay"><div class="overlay-icon">🔍</div><div class="overlay-label">Bouquet Valentine</div></div>
+    </div>
+
+    <div class="gallery-card" data-cat="tepuk">
+      <div class="gallery-card-inner" style="background:linear-gradient(135deg,#FCA5A5,#EF4444)">📣</div>
+      <span class="gallery-card-tag">Kampanye</span>
+      <div class="gallery-card-overlay"><div class="overlay-icon">🔍</div><div class="overlay-label">Balloon Tepuk Kampanye</div></div>
+    </div>
+
+    <div class="gallery-card" data-cat="customer">
+      <div class="gallery-card-inner" style="background:linear-gradient(135deg,#E0C3FC,#8EC5FC)">😍</div>
+      <span class="gallery-card-tag">Pelanggan</span>
+      <div class="gallery-card-overlay"><div class="overlay-icon">🔍</div><div class="overlay-label">Foto Bersama Pelanggan</div></div>
+    </div>
+
+  </div><!-- end gallery-masonry -->
+
+  <!-- UPLOAD CTA -->
+  <div class="lightbox-note fade-up">
+    <div style="font-size:3rem">📸</div>
+    <h3>Punya Foto Hasil Dekorasi Kami?</h3>
+    <p>Tag kami di Instagram <strong>@customballoonarrangement</strong> atau kirim fotomu ke WhatsApp — kami akan menampilkannya di galeri ini!</p>
+    <a href="https://wa.me/6289797977669?text=Halo%2C%20saya%20mau%20share%20foto%20dekorasi%20dari%20Custom%20Balloon%20Arrangement%20%F0%9F%93%B8" target="_blank" class="btn btn-primary">📤 Kirim Foto ke WhatsApp</a>
+  </div>
+
+  <!-- CTA -->
+  <div class="gallery-cta fade-up">
+    <h2>Mau Dekorasi Seperti Ini?</h2>
+    <p>Konsultasi gratis — ceritakan konsep dan tanggal acaramu, kami bantu wujudkan!</p>
+    <div class="cta-btns">
+      <a href="https://wa.me/6289797977669?text=Halo%2C%20saya%20lihat%20galeri%20dan%20mau%20order%20dekorasi%20%F0%9F%8E%88" target="_blank" style="display:flex;align-items:center;gap:10px;background:var(--white);color:var(--pink);padding:15px 28px;border-radius:100px;font-weight:700;font-size:0.95rem;box-shadow:0 6px 24px rgba(0,0,0,0.12);transition:var(--transition)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/></svg>
+        Chat WhatsApp Sekarang
+      </a>
+      <a href="produk.html" class="btn btn-secondary" style="border-color:rgba(255,255,255,0.5);color:var(--white);background:transparent">Lihat Semua Produk</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><img src="assets/img/logo.png" alt="Custom Balloon Arrangement"><p>Spesialis dekorasi balon custom premium untuk setiap momen berharga.</p><div class="footer-socials"><a href="#" class="footer-social-btn">📸</a><a href="#" class="footer-social-btn">🎵</a><a href="https://wa.me/6289797977669" class="footer-social-btn">💬</a></div></div>
+      <div class="footer-col"><h5>Produk</h5><ul><li><a href="decor.html">Balloon Decor</a></li><li><a href="bouquet.html">Balloon Bouquet</a></li><li><a href="tepuk.html">Balloon Tepuk</a></li><li><a href="baloncustombesar.html">Balon Custom Besar</a></li></ul></div>
+      <div class="footer-col"><h5>Info</h5><ul><li><a href="galeri.html">Galeri</a></li><li><a href="index.html#faq">FAQ</a></li><li><a href="cara-order.html">Cara Order</a></li><li><a href="index.html#kontak">Kontak</a></li></ul></div>
+      <div class="footer-col"><h5>Kontak</h5><div class="footer-contact"><div class="footer-contact-item"><span class="ico">💬</span><span>+62 812-3456-7890</span></div><div class="footer-contact-item"><span class="ico">📸</span><span>@customballoonarrangement</span></div><div class="footer-contact-item"><span class="ico">⏰</span><span>08.00–21.00 WIB</span></div></div></div>
+    </div>
+    <div class="footer-bottom"><span>© 2021 Custom Balloon Arrangement. All rights reserved.</span><span>customballoonarrangement.com</span></div>
+  </div>
+</footer>
+
+<div class="float-trigger">📋</div>
+<a href="https://wa.me/6289797977669" target="_blank" class="float-wa">
+  <svg viewBox="0 0 24 24" fill="currentColor" width="28" height="28"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/></svg>
+</a>
+<div class="float-form-panel">
+  <div class="ffp-header"><div><h4>📋 Form Order Cepat</h4><p>Isi & langsung kirim ke WhatsApp</p></div><button class="ffp-close">✕</button></div>
+  <form class="ffp-body" id="ffp-form">
+    <div class="ffp-field"><label>Kode & Nama Produk</label><input type="text" name="kode" placeholder="Contoh: BD01 - Birthday Decor" required></div>
+    <div class="ffp-field"><label>Variant / Warna</label><input type="text" name="variant" placeholder="Contoh: Pink + Gold"></div>
+    <div class="ffp-field"><label>Qty</label><input type="number" name="qty" id="ffp-qty" value="1" min="1"></div>
+    <input type="hidden" id="ffp-price" value="0">
+    <div class="ffp-field"><label>Nama Pemesan</label><input type="text" name="nama" placeholder="Nama lengkap Anda" required></div>
+    <div class="ffp-field"><label>Jenis Acara</label><select name="acara"><option value="">-- Pilih Acara --</option><option>Ulang Tahun Anak</option><option>Wedding / Engagement</option><option>Anniversary</option><option>Baby Shower</option><option>Acara Kantor</option><option>Wisuda</option><option>Konser / Event</option><option>Lainnya</option></select></div>
+    <div class="ffp-field"><label>Tanggal Pengiriman</label><input type="date" name="tanggal"></div>
+    <div class="ffp-field"><label>Catatan Tambahan</label><textarea name="catatan" placeholder="Warna tema, pesan khusus, dll..."></textarea></div>
+    <div class="ffp-total"><span>Estimasi Total:</span><strong id="ffp-total-val">Konsultasi</strong></div>
+    <button type="submit" class="ffp-submit">Kirim via WhatsApp</button>
+  </form>
+</div>
+
+<script src="assets/js/main.js"></script>
+<script>
+  // Gallery filter tabs
+  document.querySelectorAll('.gf-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.gf-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const cat = tab.dataset.cat || 'all';
+      document.querySelectorAll('.gallery-card').forEach(card => {
+        const show = cat === 'all' || card.dataset.cat === cat;
+        card.style.display = show ? '' : 'none';
+      });
+    });
+  });
+</script>
+</body>
+</html>

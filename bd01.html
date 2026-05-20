@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BD-01 Birthday Arch Pink Gold – Custom Balloon Arrangement</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/detail.css">
+  <link rel="icon" href="assets/img/logo.png" type="image/png">
+  <style>
+    body { padding-top: 72px; }
+    .detail-section { padding: 60px 0 80px; }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: start;
+    }
+
+    /* Gallery */
+    .detail-gallery { position: sticky; top: 96px; }
+
+    .main-img {
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      aspect-ratio: 1;
+      background: linear-gradient(135deg,#FFB3D9,#FF6BB3,#E91E8C);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8rem;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .thumb-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .thumb {
+      flex: 1;
+      aspect-ratio: 1;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      border: 2px solid transparent;
+      transition: var(--transition);
+      overflow: hidden;
+    }
+
+    .thumb.active { border-color: var(--pink); }
+    .thumb:hover { border-color: var(--pink-light); }
+
+    /* Product Info */
+    .detail-info {}
+
+    .detail-badges { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+    .detail-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 14px;
+      border-radius: 100px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .badge-hot { background: linear-gradient(135deg,var(--pink),var(--pink-deep)); color: var(--white); }
+    .badge-new { background: var(--gold-light); color: #92400E; }
+    .badge-code { background: var(--gray-light); color: var(--gray); }
+
+    .detail-name {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      color: var(--dark);
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .detail-rating {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 20px;
+      font-size: 0.875rem;
+      color: var(--gray);
+    }
+    .detail-rating .stars { color: var(--gold); letter-spacing: 2px; }
+    .detail-rating strong { color: var(--dark); }
+
+    .detail-price-block {
+      background: linear-gradient(135deg,var(--pink-pale),#FFF);
+      border: 1px solid rgba(233,30,140,0.15);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      margin-bottom: 24px;
+    }
+
+    .detail-price {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      color: var(--pink);
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .detail-price-note {
+      font-size: 0.8rem;
+      color: var(--gray);
+      margin-top: 4px;
+    }
+
+    /* Specs table */
+    .specs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .spec-item {
+      background: var(--gray-light);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+    .spec-item .spec-label { font-size: 0.72rem; font-weight: 600; color: var(--gray); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 3px; }
+    .spec-item .spec-val { font-size: 0.9rem; font-weight: 600; color: var(--dark); }
+
+    /* Package contents */
+    .package-section { margin-bottom: 24px; }
+    .package-section h4 { font-size: 0.85rem; font-weight: 700; color: var(--gray); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 12px; }
+    .package-list { display: flex; flex-direction: column; gap: 8px; }
+    .package-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.875rem;
+      color: var(--dark);
+    }
+    .package-item .check {
+      width: 20px; height: 20px;
+      background: #D1FAE5;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #065F46;
+      font-size: 0.7rem;
+      flex-shrink: 0;
+    }
+
+    /* Color picker */
+    .color-section { margin-bottom: 24px; }
+    .color-section h4 { font-size: 0.85rem; font-weight: 700; color: var(--gray); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 12px; }
+    .color-swatches { display: flex; flex-wrap: wrap; gap: 8px; }
+    .swatch {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      border: 3px solid transparent;
+      cursor: pointer;
+      transition: var(--transition);
+      position: relative;
+    }
+    .swatch.active { border-color: var(--dark); transform: scale(1.15); }
+    .swatch:hover { transform: scale(1.1); }
+
+    /* Order form */
+    .order-form {
+      background: var(--white);
+      border: 1.5px solid rgba(233,30,140,0.12);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 16px;
+    }
+
+    .order-form h4 { font-size: 0.85rem; font-weight: 700; color: var(--gray); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 14px; }
+
+    .order-qty {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      border: 1.5px solid #E5E7EB;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      width: fit-content;
+      margin-bottom: 14px;
+    }
+    .qty-btn {
+      width: 40px; height: 42px;
+      background: var(--gray-light);
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition);
+      border: none;
+    }
+    .qty-btn:hover { background: var(--pink-pale); color: var(--pink); }
+    .qty-input {
+      width: 60px;
+      height: 42px;
+      text-align: center;
+      border: none;
+      border-left: 1.5px solid #E5E7EB;
+      border-right: 1.5px solid #E5E7EB;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .order-actions { display: flex; flex-direction: column; gap: 10px; }
+
+    .btn-order-wa {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg,#25D366,#128C7E);
+      color: var(--white);
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: var(--transition);
+      box-shadow: 0 6px 24px rgba(37,211,102,0.3);
+    }
+    .btn-order-wa:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(37,211,102,0.4); }
+
+    .btn-konsultasi {
+      width: 100%;
+      padding: 13px;
+      background: var(--pink-pale);
+      color: var(--pink);
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: var(--transition);
+    }
+    .btn-konsultasi:hover { background: var(--pink); color: var(--white); }
+
+    /* Description */
+    .desc-section { padding: 60px 0; border-top: 1px solid rgba(233,30,140,0.08); }
+    .desc-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 48px; }
+    .desc-section h3 { font-family: var(--font-display); font-size: 1.3rem; color: var(--dark); margin-bottom: 16px; }
+    .desc-section p { color: var(--gray); font-size: 0.9rem; line-height: 1.8; margin-bottom: 14px; }
+
+    /* Related */
+    .related-section { padding: 60px 0; background: var(--gray-light); }
+    .related-section .section-head { margin-bottom: 36px; }
+
+    @media (max-width: 1024px) { .detail-grid { grid-template-columns: 1fr; } .detail-gallery { position: static; } .desc-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) { .specs-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo"><img src="assets/img/logo.png" alt="Custom Balloon Arrangement"></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Beranda</a></li>
+        <li>
+          <a href="produk.html" class="active">Produk <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14"><path d="M6 9l6 6 6-6"/></svg></a>
+          <ul class="dropdown-menu">
+            <li><a href="decor.html"><span class="dd-icon">🎊</span><div><strong>Balloon Decor</strong><br><small>Dekorasi event & venue</small></div></a></li>
+            <li><a href="bouquet.html"><span class="dd-icon">💐</span><div><strong>Balloon Bouquet</strong><br><small>Buket & hadiah cantik</small></div></a></li>
+            <li><a href="tepuk.html"><span class="dd-icon">👏</span><div><strong>Balloon Tepuk</strong><br><small>Sablon logo & branding</small></div></a></li>
+            <li><a href="baloncustombesar.html"><span class="dd-icon">🤖</span><div><strong>Balon Custom Besar</strong><br><small>Boneka joget & maskot</small></div></a></li>
+          </ul>
+        </li>
+        <li><a href="galeri.html">Galeri</a></li>
+        <li><a href="index.html#faq">FAQ</a></li>
+        <li><a href="index.html#kontak">Kontak</a></li>
+      </ul>
+      <div class="nav-cta"><a href="produk.html" class="btn nav-order-btn">🎈 Order Sekarang</a></div>
+      <button class="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<nav class="mobile-nav">
+  <ul class="mobile-nav-links">
+    <li><a href="index.html">🏠 Beranda</a></li>
+    <li><a href="produk.html">🛍️ Semua Produk</a></li>
+    <ul class="mobile-nav-sub">
+      <li><a href="decor.html">🎊 Balloon Decor</a></li>
+      <li><a href="bouquet.html">💐 Balloon Bouquet</a></li>
+      <li><a href="tepuk.html">👏 Balloon Tepuk</a></li>
+      <li><a href="baloncustombesar.html">🤖 Balon Custom Besar</a></li>
+    </ul>
+  </ul>
+</nav>
+
+<!-- Main Detail -->
+<section class="detail-section">
+  <div class="container">
+    <!-- Breadcrumb -->
+    <div class="breadcrumb" style="margin-bottom:32px">
+      <a href="index.html">Beranda</a><span>/</span>
+      <a href="produk.html">Produk</a><span>/</span>
+      <a href="decor.html">Balloon Decor</a><span>/</span>
+      <span>BD-01</span>
+    </div>
+
+    <div class="detail-grid">
+      <!-- Gallery -->
+      <div class="detail-gallery">
+        <div class="main-img" id="main-img">🎂</div>
+        <div class="thumb-row">
+          <div class="thumb active" style="background:linear-gradient(135deg,#FFB3D9,#FF6BB3);" onclick="setActive(this,'🎂')">🎂</div>
+          <div class="thumb" style="background:linear-gradient(135deg,#FDE68A,#F0B429);" onclick="setActive(this,'🎈')">🎈</div>
+          <div class="thumb" style="background:linear-gradient(135deg,#E0C3FC,#9B59B6);" onclick="setActive(this,'🎉')">🎉</div>
+          <div class="thumb" style="background:linear-gradient(135deg,#A8EDEA,#56CCF2);" onclick="setActive(this,'🎊')">🎊</div>
+        </div>
+      </div>
+
+      <!-- Info -->
+      <div class="detail-info">
+        <div class="detail-badges">
+          <span class="detail-badge badge-hot">🔥 Best Seller</span>
+          <span class="detail-badge badge-code">Kode: BD-01</span>
+        </div>
+
+        <h1 class="detail-name">Birthday Arch Pink Gold</h1>
+
+        <div class="detail-rating">
+          <span class="stars">★★★★★</span>
+          <strong>5.0</strong>
+          <span>(48 ulasan)</span>
+          <span style="margin-left:8px;color:#10B981">✓ 120+ terjual</span>
+        </div>
+
+        <div class="detail-price-block">
+          <div class="detail-price">Rp 1.500.000</div>
+          <div class="detail-price-note">/ paket · sudah termasuk jasa pemasangan</div>
+          <div style="display:flex;gap:16px;margin-top:14px;flex-wrap:wrap">
+            <div style="display:flex;align-items:center;gap:6px;font-size:0.8rem;color:var(--gray)">
+              <span>📦</span> Min. 1 paket
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;font-size:0.8rem;color:var(--gray)">
+              <span>⏰</span> Order H-4
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;font-size:0.8rem;color:#10B981;font-weight:500">
+              <span>✓</span> Stok tersedia
+            </div>
+          </div>
+        </div>
+
+        <!-- Specs -->
+        <div class="specs-grid">
+          <div class="spec-item"><div class="spec-label">Bahan</div><div class="spec-val">Latex Premium</div></div>
+          <div class="spec-item"><div class="spec-label">Warna Tersedia</div><div class="spec-val">7+ Pilihan</div></div>
+          <div class="spec-item"><div class="spec-label">Ukuran Arch</div><div class="spec-val">±2m × 2m</div></div>
+          <div class="spec-item"><div class="spec-label">Waktu Pasang</div><div class="spec-val">±2–3 jam</div></div>
+        </div>
+
+        <!-- Colors -->
+        <div class="color-section">
+          <h4>Tema Warna</h4>
+          <div class="color-swatches">
+            <div class="swatch active" style="background:linear-gradient(135deg,#FFB3D9,#E91E8C)" title="Pink Gold" onclick="selectColor(this,'Pink Gold')"></div>
+            <div class="swatch" style="background:linear-gradient(135deg,#E0C3FC,#9B59B6)" title="Purple Lavender" onclick="selectColor(this,'Purple Lavender')"></div>
+            <div class="swatch" style="background:linear-gradient(135deg,#A8EDEA,#2F80ED)" title="Blue Pastel" onclick="selectColor(this,'Blue Pastel')"></div>
+            <div class="swatch" style="background:linear-gradient(135deg,#C3FFA6,#00B894)" title="Green Mint" onclick="selectColor(this,'Green Mint')"></div>
+            <div class="swatch" style="background:linear-gradient(135deg,#FDE68A,#F0B429)" title="Gold White" onclick="selectColor(this,'Gold White')"></div>
+            <div class="swatch" style="background:linear-gradient(135deg,#FF6B6B,#EE0979)" title="Red Maroon" onclick="selectColor(this,'Red Maroon')"></div>
+            <div class="swatch" style="background:linear-gradient(135deg,#F5F5F5,#D1D5DB)" title="White Silver" onclick="selectColor(this,'White Silver')"></div>
+          </div>
+          <p style="margin-top:10px;font-size:0.8rem;color:var(--gray)">Tema dipilih: <strong id="selected-color">Pink Gold</strong> — bisa dikombinasikan sesuai permintaan</p>
+        </div>
+
+        <!-- Package -->
+        <div class="package-section">
+          <h4>✨ Isi Paket</h4>
+          <div class="package-list">
+            <div class="package-item"><div class="check">✓</div> Arch balloon ±2m × 2m dari balon latex premium</div>
+            <div class="package-item"><div class="check">✓</div> Balon foil angka/huruf (bisa request)</div>
+            <div class="package-item"><div class="check">✓</div> Backdrop/tirai backdrop (opsional +harga)</div>
+            <div class="package-item"><div class="check">✓</div> Jasa pemasangan oleh tim profesional</div>
+            <div class="package-item"><div class="check">✓</div> 2 buah balloon bouquet kecil sebagai aksen</div>
+            <div class="package-item"><div class="check">✓</div> Revisi design 1x gratis</div>
+          </div>
+        </div>
+
+        <!-- Order Form -->
+        <div class="order-form">
+          <h4>🛒 Pesan Sekarang</h4>
+          <div style="margin-bottom:12px">
+            <label style="font-size:0.8rem;font-weight:600;color:var(--gray);text-transform:uppercase;letter-spacing:0.06em;display:block;margin-bottom:8px">Quantity (paket)</label>
+            <div class="order-qty">
+              <button class="qty-btn" onclick="changeQty(-1)">−</button>
+              <input type="number" class="qty-input" id="detail-qty" value="1" min="1" oninput="updateDetailTotal()">
+              <button class="qty-btn" onclick="changeQty(1)">+</button>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;padding:12px 14px;background:var(--pink-pale);border-radius:var(--radius-sm)">
+            <span style="font-size:0.85rem;color:var(--gray)">Total Estimasi</span>
+            <strong style="color:var(--pink);font-size:1.05rem" id="detail-total">Rp 1.500.000</strong>
+          </div>
+          <div class="order-actions">
+            <button class="btn-order-wa" onclick="orderViaWA()">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/></svg>
+              Order via WhatsApp
+            </button>
+            <button class="btn-konsultasi" onclick="konsultasiWA()">
+              💬 Konsultasi / Tanya Dulu
+            </button>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:16px;flex-wrap:wrap;font-size:0.8rem;color:var(--gray)">
+          <span>🔒 100% Aman & Terpercaya</span>
+          <span>📸 Foto progress dikirim</span>
+          <span>🔄 Revisi 1x gratis</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Description -->
+<section class="desc-section">
+  <div class="container">
+    <div class="desc-grid">
+      <div>
+        <h3>Deskripsi Produk</h3>
+        <p>Birthday Arch Pink Gold adalah pilihan dekorasi ulang tahun yang paling dicari! Paket ini menghadirkan arch balon besar yang memenuhi satu sudut ruangan dengan nuansa pink dan gold yang mewah namun tetap ceria.</p>
+        <p>Cocok untuk ulang tahun anak, sweet 17, maupun ulang tahun dewasa. Design dapat disesuaikan dengan tema pesta — kami menerima request warna, tambahan foil balloons, ataupun custom tulisan.</p>
+        <p>Tim kami akan tiba di lokasi minimal 3 jam sebelum acara dimulai untuk pemasangan, sehingga semua siap tepat waktu sebelum tamu pertama datang.</p>
+        <div style="margin-top:20px;padding:16px;background:var(--pink-pale);border-radius:var(--radius-md);border-left:3px solid var(--pink)">
+          <strong style="color:var(--pink);font-size:0.85rem">💡 Tips Order:</strong>
+          <p style="margin:6px 0 0;font-size:0.82rem">Pesan minimal H-4 agar ada waktu cukup untuk persiapan, pembuatan, dan konfirmasi design. Untuk lokasi luar Jabodetabek, hubungi kami terlebih dahulu.</p>
+        </div>
+      </div>
+      <div>
+        <h3>Spesifikasi Lengkap</h3>
+        <table style="width:100%;border-collapse:collapse;font-size:0.875rem">
+          <tr style="border-bottom:1px solid #E5E7EB"><td style="padding:10px 0;color:var(--gray)">Bahan Balon</td><td style="padding:10px 0;font-weight:500">Latex Premium / Foil</td></tr>
+          <tr style="border-bottom:1px solid #E5E7EB"><td style="padding:10px 0;color:var(--gray)">Ukuran Arch</td><td style="padding:10px 0;font-weight:500">±2m × 2m (bisa custom)</td></tr>
+          <tr style="border-bottom:1px solid #E5E7EB"><td style="padding:10px 0;color:var(--gray)">Lama Pasang</td><td style="padding:10px 0;font-weight:500">±2–3 jam</td></tr>
+          <tr style="border-bottom:1px solid #E5E7EB"><td style="padding:10px 0;color:var(--gray)">Area Layanan</td><td style="padding:10px 0;font-weight:500">Jabodetabek (luar: +biaya)</td></tr>
+          <tr style="border-bottom:1px solid #E5E7EB"><td style="padding:10px 0;color:var(--gray)">Min. Order</td><td style="padding:10px 0;font-weight:500">1 paket</td></tr>
+          <tr style="border-bottom:1px solid #E5E7EB"><td style="padding:10px 0;color:var(--gray)">Lead Time</td><td style="padding:10px 0;font-weight:500">Minimal H-4</td></tr>
+          <tr><td style="padding:10px 0;color:var(--gray)">Garansi</td><td style="padding:10px 0;font-weight:500">Revisi design 1x gratis</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Related Products -->
+<section class="related-section">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-tag">🎊 Produk Lainnya</div>
+      <h2 class="section-title">Lihat Juga <span>Produk Serupa</span></h2>
+    </div>
+    <div class="products-grid">
+
+      <div class="product-card" onclick="location.href='bd02.html'">
+        <div class="card-img">
+          <div style="width:100%;height:100%;background:linear-gradient(135deg,#E0C3FC,#9B59B6);display:flex;align-items:center;justify-content:center;font-size:4rem;">🎉</div>
+          <span class="card-badge">New</span>
+        </div>
+        <div class="card-body">
+          <div class="card-code">BD-02</div>
+          <div class="card-name">Full Room Birthday Pastel</div>
+          <div class="card-price">Rp 2.500.000</div>
+          <a href="bd02.html" class="card-btn">Lihat Detail →</a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="card-img">
+          <div style="width:100%;height:100%;background:linear-gradient(135deg,#FDE68A,#F0B429);display:flex;align-items:center;justify-content:center;font-size:4rem;">💍</div>
+        </div>
+        <div class="card-body">
+          <div class="card-code">BD-03</div>
+          <div class="card-name">Wedding Gate White Gold</div>
+          <div class="card-price">Rp 5.000.000</div>
+          <a href="#" class="card-btn">Lihat Detail →</a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="card-img">
+          <div style="width:100%;height:100%;background:linear-gradient(135deg,#FFB3D9,#E91E8C);display:flex;align-items:center;justify-content:center;font-size:4rem;">💑</div>
+        </div>
+        <div class="card-body">
+          <div class="card-code">BD-05</div>
+          <div class="card-name">Anniversary Room Romantic</div>
+          <div class="card-price">Rp 2.000.000</div>
+          <a href="#" class="card-btn">Lihat Detail →</a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="card-img">
+          <div style="width:100%;height:100%;background:linear-gradient(135deg,#FFC3A0,#FFAFBD);display:flex;align-items:center;justify-content:center;font-size:4rem;">🎈</div>
+        </div>
+        <div class="card-body">
+          <div class="card-code">BD-10</div>
+          <div class="card-name">Simple Birthday Pastel Mini</div>
+          <div class="card-price">Rp 1.000.000</div>
+          <a href="#" class="card-btn">Lihat Detail →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><img src="assets/img/logo.png" alt="Custom Balloon Arrangement"><p>Spesialis dekorasi balon custom premium untuk setiap momen berharga.</p></div>
+      <div class="footer-col"><h5>Produk</h5><ul><li><a href="decor.html">Balloon Decor</a></li><li><a href="bouquet.html">Balloon Bouquet</a></li><li><a href="tepuk.html">Balloon Tepuk</a></li><li><a href="baloncustombesar.html">Balon Custom Besar</a></li></ul></div>
+      <div class="footer-col"><h5>Info</h5><ul><li><a href="galeri.html">Galeri</a></li><li><a href="index.html#faq">FAQ</a></li><li><a href="index.html#kontak">Kontak</a></li></ul></div>
+      <div class="footer-col"><h5>Kontak</h5><div class="footer-contact"><div class="footer-contact-item"><span class="ico">💬</span><span>+62 812-3456-7890</span></div></div></div>
+    </div>
+    <div class="footer-bottom"><span>© 2021 Custom Balloon Arrangement. All rights reserved.</span><span>customballoonarrangement.com</span></div>
+  </div>
+</footer>
+
+<div class="float-trigger">📋</div>
+<a href="https://wa.me/6289797977669" target="_blank" class="float-wa">
+  <svg viewBox="0 0 24 24" fill="currentColor" width="28" height="28"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/></svg>
+</a>
+<div class="float-form-panel">
+  <div class="ffp-header"><div><h4>📋 Form Order Cepat</h4><p>Isi & langsung kirim ke WhatsApp</p></div><button class="ffp-close">✕</button></div>
+  <form class="ffp-body" id="ffp-form">
+    <div class="ffp-field"><label>Kode & Nama Produk</label><input type="text" name="kode" value="BD-01 – Birthday Arch Pink Gold" readonly></div>
+    <div class="ffp-field"><label>Variant / Warna</label><input type="text" name="variant" id="ffp-variant-input" value="Pink Gold" placeholder="Pilih warna di atas"></div>
+    <div class="ffp-field"><label>Qty</label><input type="number" name="qty" id="ffp-qty" value="1" min="1"></div>
+    <input type="hidden" id="ffp-price" value="1500000">
+    <div class="ffp-field"><label>Nama Pemesan</label><input type="text" name="nama" placeholder="Nama lengkap Anda" required></div>
+    <div class="ffp-field"><label>Jenis Acara</label><select name="acara"><option>Ulang Tahun Anak</option><option>Sweet 17</option><option>Ulang Tahun Dewasa</option><option>Lainnya</option></select></div>
+    <div class="ffp-field"><label>Tanggal Pengiriman</label><input type="date" name="tanggal"></div>
+    <div class="ffp-field"><label>Alamat Lokasi</label><input type="text" name="catatan" placeholder="Alamat pemasangan"></div>
+    <div class="ffp-total"><span>Estimasi Total:</span><strong id="ffp-total-val">Rp 1.500.000</strong></div>
+    <button type="submit" class="ffp-submit">Kirim via WhatsApp</button>
+  </form>
+</div>
+
+<script src="assets/js/main.js"></script>
+<script>
+  const BASE_PRICE = 1500000;
+  const WA = '6289797977669';
+  let selectedColor = 'Pink Gold';
+  let qty = 1;
+
+  function setActive(el, emoji) {
+    document.querySelectorAll('.thumb').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('main-img').textContent = emoji;
+  }
+
+  function selectColor(el, color) {
+    document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+    el.classList.add('active');
+    selectedColor = color;
+    document.getElementById('selected-color').textContent = color;
+    const variantInput = document.getElementById('ffp-variant-input');
+    if (variantInput) variantInput.value = color;
+  }
+
+  function changeQty(delta) {
+    qty = Math.max(1, qty + delta);
+    document.getElementById('detail-qty').value = qty;
+    updateDetailTotal();
+  }
+
+  function updateDetailTotal() {
+    qty = parseInt(document.getElementById('detail-qty').value) || 1;
+    const total = BASE_PRICE * qty;
+    document.getElementById('detail-total').textContent = 'Rp ' + total.toLocaleString('id-ID');
+    const ffpTotalVal = document.getElementById('ffp-total-val');
+    if (ffpTotalVal) ffpTotalVal.textContent = 'Rp ' + total.toLocaleString('id-ID');
+  }
+
+  function orderViaWA() {
+    const msg = `Halo, saya ingin order:
+
+📦 *Order Baru*
+Kode: BD-01
+Nama Produk: Birthday Arch Pink Gold
+Qty: ${qty} paket
+Warna / Tema: ${selectedColor}
+
+💰 Total Estimasi: Rp ${(BASE_PRICE * qty).toLocaleString('id-ID')}
+
+Mohon konfirmasi ketersediaan tanggal dan detail pengiriman. Terima kasih! 🎈`;
+    window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`, '_blank');
+  }
+
+  function konsultasiWA() {
+    const msg = `Halo, saya mau tanya dulu tentang produk:\n\n🎊 BD-01 – Birthday Arch Pink Gold\n\nBoleh konsultasi dulu? 😊`;
+    window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`, '_blank');
+  }
+</script>
+</body>
+</html>
